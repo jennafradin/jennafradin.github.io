@@ -8,5 +8,21 @@ author_profile: true
 {% include base_path %}
 
 {% for post in site.portfolio %}
-  {% include archive-single.html %}
+
+<div style="display: flex; gap: 25px; align-items: flex-start; margin-bottom: 35px;">
+
+  <a href="{{ base_path }}{{ post.url }}" style="width: 50%; flex-shrink: 0;">
+    <img src="{{ base_path }}{{ post.image }}" style="width: 100%; border-radius: 5px;">
+  </a>
+
+  <div>
+    <h2 style="margin-top: 0;">
+      <a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
+    </h2>
+    <p>{{ post.excerpt }}</p>
+    <a href="{{ base_path }}{{ post.url }}">View project →</a>
+  </div>
+
+</div>
+
 {% endfor %}
